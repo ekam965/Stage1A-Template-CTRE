@@ -23,6 +23,6 @@ public class MyTeleop extends PeriodicOpMode {
   @Override
   public void periodic() {
     /* Called periodically (set time interval) while the robot is enabled. */
-    robot.driveTrain.arcadeDrive(-xboxController.getLeftY(), xboxController.getRightY());
+    robot.drivetrain.arcadeDrive(-xboxController.getLeftY(), xboxController.getRightX());
   }
 }

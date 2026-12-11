@@ -11,8 +11,8 @@ import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
+import first.robot.simulation.DrivetrainSim;
 import org.wpilib.drive.DifferentialDrive;
-import org.wpilib.driverstation.XboxController;
 import org.wpilib.framework.OpModeRobot;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.imu.OnboardIMU;
@@ -30,17 +30,19 @@ public class Robot extends OpModeRobot {
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
    */
-
   private final TalonFX leftLeader = new TalonFX(0, new CANBus(CANPort.CAN_S0));
+
   private final TalonFX leftFollower = new TalonFX(1, new CANBus(CANPort.CAN_S0));
 
   private final TalonFX rightLeader = new TalonFX(2, new CANBus(CANPort.CAN_S0));
   private final TalonFX rightFollower = new TalonFX(3, new CANBus(CANPort.CAN_S0));
 
-  public final DifferentialDrive driveTrain =
-          new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
+  public final DifferentialDrive drivetrain =
+      new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
 
   private final OnboardIMU imu = new OnboardIMU(OnboardIMU.MountOrientation.FLAT);
+
+  private final DrivetrainSim drivetrainSim = new DrivetrainSim(leftLeader, rightLeader);
 
   public Robot() {
     TalonFXConfiguration leftConfig = new TalonFXConfiguration();
@@ -59,5 +61,7 @@ public class Robot extends OpModeRobot {
   }
 
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    drivetrainSim.periodic();
+  }
 }
