@@ -34,14 +34,18 @@ public class MyAuto extends PeriodicOpMode {
    */
   @Override
   public void periodic() {
-    if (autoTimer.hasElapsed(9.0)) {
-      robot.drivetrain.arcadeDrive(0.0, 0.0);
-    } else if (autoTimer.hasElapsed(6.0)) {
-      robot.drivetrain.arcadeDrive(1.0, 0.0);
-    } else if (autoTimer.hasElapsed(4.0)) {
+    if (autoTimer.hasElapsed(4.0)) {
+      robot.intakeLauncher.setThrottle(0.9);
+      robot.feeder.setThrottle(0.75);
+    } else if (autoTimer.hasElapsed(3.0)) {
+      robot.intakeLauncher.setThrottle(0.8);
+      robot.feeder.setThrottle(-1.0);
+    } else if (autoTimer.hasElapsed(2.0)) {
       robot.drivetrain.arcadeDrive(0.0, -0.5);
-    } else {
+    } else if (autoTimer.hasElapsed(1.0)) {
       robot.drivetrain.arcadeDrive(0.5, 0.0);
+    } else {
+      robot.drivetrain.arcadeDrive(0.0, -0.5);
     }
   }
 }
